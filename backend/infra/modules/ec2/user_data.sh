@@ -4,10 +4,8 @@ exec > /var/log/user-data.log 2>&1
 
 echo "Bootstrapping EC2 for Docker Compose deploy (region: ${aws_region})"
 
-yum update -y
-yum install -y git
-
-amazon-linux-extras install docker -y 2>/dev/null || yum install -y docker
+dnf update -y
+dnf install -y git docker
 systemctl enable docker
 systemctl start docker
 usermod -aG docker ec2-user
