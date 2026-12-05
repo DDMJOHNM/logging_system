@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Cache;
 
 class IngestController extends Controller
 {
-    //testing end point only
+    // Dev/test-only HTTP ingest; production uses SQS (observability:consume-sqs).
     public function __construct(
         private PersistObservabilityEvent $persistObservabilityEvent,
     ) {}
